@@ -1,0 +1,73 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package Model {
+  enum Car {
+    AUDI
+    MERCEDES
+    BMW
+    +getPrices(): List<Integer>
+    +getColors(): List<Color>
+    +getDaySells(): List<Day>
+    +getCar(String): Car
+  }
+  enum Color {
+    WHITE
+    YELLOW
+    ORANGE
+    GREEN
+    BLUE
+    PURPLE
+    PINK
+    RED
+    BROWN
+    NO_COLOR
+    +getColor(String): Color
+  }
+  enum Day {
+    MONDAY
+    TUESDAY
+    WEDNESDAY
+    THURSDAY
+    FRIDAY
+    SATURDAY
+    SUNDAY
+    +getDay(String): Day
+  }
+  class CustomerRequest
+}
+
+package View {
+  interface ShowroomView
+  class ConsoleView
+  ShowroomView <|.. ConsoleView
+}
+
+package Controller {
+  class ShowroomController {
+    +run(): void
+  }
+}
+
+package Service {
+  interface CarChecker {
+    +checkCar(Car, String, Day, String): Car
+  }
+  class ShowroomService
+  CarChecker <|.. ShowroomService
+}
+
+class ExceptionCar
+Exception <|-- ExceptionCar
+
+Car "1" o-- "*" Color
+Car "1" o-- "*" Day
+CustomerRequest --> Car
+CustomerRequest --> Color
+CustomerRequest --> Day
+ShowroomController --> ShowroomView
+ShowroomController --> CarChecker
+ShowroomController --> CustomerRequest
+ShowroomService --> Car
+ShowroomService ..> ExceptionCar
+@enduml

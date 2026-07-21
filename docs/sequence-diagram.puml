@@ -1,0 +1,24 @@
+@startuml
+actor User
+participant ConsoleView as View
+participant ShowroomController as Controller
+participant ShowroomService as Service
+participant Car
+
+User -> View: Enter car, color, price, day
+View --> Controller: CustomerRequest
+Controller -> View: showRequest(request)
+Controller -> Service: checkCar(car, color, day, price)
+Service -> Car: getColors(), getDaySells(), getPrices()
+Car --> Service: sale information
+
+alt Request matches
+  Service --> Controller: matched Car
+  Controller -> View: showSuccess(message)
+  View --> User: MATCHED
+else Request does not match
+  Service --> Controller: throws ExceptionCar
+  Controller -> View: showError(message)
+  View --> User: NOT MATCHED + reason
+end
+@enduml
